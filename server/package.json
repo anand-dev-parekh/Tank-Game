@@ -1,0 +1,15 @@
+{
+  "name": "@rr/server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "mkdir -p ../client/dist && wrangler dev --port 8787",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": { "@rr/shared": "*" },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250101.0",
+    "wrangler": "^4.0.0"
+  }
+}

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ricochet Rumble</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='4' y='9' width='24' height='16' rx='4' fill='%232f6fe0'/><circle cx='16' cy='17' r='6' fill='%231c4aa8'/><rect x='16' y='15' width='14' height='4' rx='2' fill='%231c4aa8'/></svg>" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div id="app">
+    <section id="menu" class="screen title">
+      <canvas id="backdrop"></canvas>
+      <div class="title-shade"></div>
+      <div class="title-content">
+        <h1 class="title-logo"><span class="r">Ricochet</span><span class="b">Rumble</span></h1>
+        <p class="title-tag">Bank your shots. Mind the mines.</p>
+
+        <ul id="main-menu" class="title-menu">
+          <li data-act="solo">Play Solo</li>
+          <li data-act="host">Host Online</li>
+          <li data-act="join">Join Room</li>
+          <li data-act="settings">Settings</li>
+        </ul>
+
+        <form id="sub-online" class="title-sub hidden" autocomplete="off">
+          <h3 id="sub-title">Host Online</h3>
+          <label>Your name <input id="name" maxlength="16" required /></label>
+          <label id="code-row">Room code <input id="code" maxlength="8" placeholder="ABCDE" /></label>
+          <div class="row">
+            <button id="sub-go" type="submit">Create room</button>
+            <button id="sub-back" type="button" class="ghost">Back</button>
+          </div>
+        </form>
+
+        <div id="sub-settings" class="title-sub hidden">
+          <h3>Settings</h3>
+          <label>Your name <input id="set-name" maxlength="16" autocomplete="off" /></label>
+          <label class="check"><input type="checkbox" id="set-mute" /> Mute sound (M)</label>
+          <div class="controls-help">
+            <b>Move</b> WASD / arrows · <b>Aim</b> mouse · <b>Fire</b> click<br />
+            <b>Mine</b> Space / right-click · <b>Menu</b> Esc<br />
+            Gamepad: left stick move · right stick aim · RT fire · A mine
+          </div>
+          <div class="row"><button id="set-back" type="button" class="ghost">Back</button></div>
+        </div>
+
+        <p id="menu-error" class="error"></p>
+      </div>
+      <div class="title-foot">↑↓ or mouse to choose · Enter to select · Esc to go back</div>
+    </section>
+
+    <section id="lobby" class="screen hidden">
+      <div class="panel wide">
+        <div class="lobby-head">
+          <h2 id="lobby-title">Lobby</h2>
+          <button id="copy-link" class="small hidden">Copy invite link</button>
+        </div>
+        <ul id="players"></ul>
+        <h3>Mode</h3>
+        <div id="modes" class="modes">
+          <button data-mode="campaign"><b>Campaign</b><small>Co-op through 20 missions. Shared lives.</small></button>
+          <button data-mode="survival"><b>Survival</b><small>Endless co-op waves. How far can you go?</small></button>
+          <button data-mode="versus"><b>Versus</b><small>Last tank standing wins the round.</small></button>
+        </div>
+        <div id="opts-campaign" class="opts">
+          <label>Start at <select id="opt-mission"></select></label>
+        </div>
+        <div id="opts-versus" class="opts">
+          <label>Rounds to win <select id="opt-rounds"><option>1</option><option>2</option><option selected>3</option><option>5</option><option>7</option></select></label>
+          <label>Bots <select id="opt-bots"><option>0</option><option>1</option><option>2</option><option>3</option></select></label>
+          <label><input type="checkbox" id="opt-teams" /> 2v2 teams</label>
+        </div>
+        <div class="row">
+          <button id="leave" class="alt">Leave</button>
+          <button id="start" class="big">Start</button>
+          <span id="waiting" class="muted hidden">Waiting for the host to start…</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="game" class="screen hidden">
+      <div id="hud">
+        <div id="hud-title"></div>
+        <div id="hud-info"></div>
+        <div id="hud-scores"></div>
+      </div>
+      <div id="stage">
+        <canvas id="canvas"></canvas>
+        <div id="banner" class="hidden"><div id="banner-title"></div><div id="banner-sub"></div></div>
+      </div>
+      <div id="pause" class="hidden">
+        <div class="panel">
+          <h2>Paused</h2>
+          <p class="muted">The game keeps running for everyone else.</p>
+          <div class="row">
+            <button id="resume" class="big">Resume</button>
+            <button id="to-lobby" class="alt">End game (host)</button>
+            <button id="quit" class="alt">Leave room</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

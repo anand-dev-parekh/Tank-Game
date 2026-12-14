@@ -1,0 +1,18 @@
+name = "ricochet-rumble"
+main = "src/index.ts"
+compatibility_date = "2025-06-01"
+
+# The built client is served as static assets by the same Worker.
+[assets]
+directory = "../client/dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+
+[[durable_objects.bindings]]
+name = "ROOMS"
+class_name = "Room"
+
+# SQLite-backed Durable Objects are available on the Workers free plan.
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Room"]
